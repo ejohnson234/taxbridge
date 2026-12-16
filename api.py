@@ -10,7 +10,15 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from backend.db import engagement, engine, root, run
-from backend.domain import RULES, Change, Entry, Facts, Mapping, Profile
+from backend.domain import (
+    RULES,
+    Change,
+    Entry,
+    Facts,
+    Mapping,
+    Profile,
+    recognition_check,
+)
 from backend.export import workbook
 from backend.ingest import LIMIT
 from backend.responses import CompanyEngagement, Research, Workspace
@@ -124,6 +132,11 @@ def workspace(eid: int, rid: int | None = None) -> Workspace:
         return {
             "profile": state["profile"] if state else p,
             "state": state,
+            "recognition": recognition_check(
+                state["rows"], state["entries"], state["totals"]["bridge"]
+            )
+            if state
+            else None,
             "history": [dict(h) for h in history],
         }
 

@@ -24,7 +24,7 @@ Status key follows the requested categories. V = implemented and verified locall
 | 16 Integrity | V / P | Decimal, NUMERIC, exact strings, one full-source allocation, signed bridge, losses and snapshots. Split allocations N. |
 | 17 Rules | P / B | Versioned pending registry and facts requirements. No enabled evaluators or verified effective dates. |
 | 18 Research | B | IRS access denied. All candidates disabled. See TAX_RESEARCH.md. |
-| 19 M-1 | V / B / N | Manual bridge, distinct sources, signs, totals, trace and draft controls verified. Official lines and form correspondence blocked. Independent return computation N. |
+| 19 M-1 | V / B / N | Manual bridge, direct ledger recognition cross-check, distinct sources, signs, totals, trace and draft controls verified. Official lines and form correspondence blocked. Independent return computation N. |
 | 20 Assets | P / D | Manual depreciation with reversal basis. Asset register and automatic schedules deferred. |
 | 21 History | V | Revision snapshots, facts invalidation, original inputs, PostgreSQL update protection and historical export. |
 | 22 Workpapers | V / P | Ten worksheets including trial balance, mapping, differences, draft, issues and history. No final sign-off or separate evidence schedules. |
@@ -35,12 +35,12 @@ Status key follows the requested categories. V = implemented and verified locall
 | 27 Security | P | Upload limits, formula protection, CORS, transactions. No user authentication or tenant isolation. Local synthetic use only. |
 | 28 Exchange | V / D | v1 file specification and proposed envelope. No adapters. |
 | 29 Tests | V / B / D | See TESTING.md. Legal cases blocked. Permission and approval tests deferred with features. |
-| 30 CI | U | GitHub Actions workflow committed for checks. Consult actual remote run status separately. |
+| 30 CI | V | Push and PR runs passed on e52a0cc. See Actions for the current revision and TESTING.md for diagnostics. |
 | 31 Scope | P | Accounting and manual preparation implemented. Automated tax treatments and official M-1 blocked. |
 | 32 Acceptance | P | See matrix below. |
 | 33 Roadmap | D | Sequenced in ROADMAP.md. |
 | 34 README | V | Startup, workflow, actual screenshot, scope, examples and limitations. |
-| 35 Pull request | P | Human review required. Publication and checks reported separately. |
+| 35 Pull request | V | PR #1 opened against main. Human review pending. |
 | 36 Report | P | Local evidence in README, testing notes and delivery report. No final tax result. |
 | 37 Principles | P | Draft controls, history and manual trace. Legal verification outstanding. |
 | 38 Execution | P | Working foundation delivered within research constraints. |

@@ -5,6 +5,8 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
+from .domain import recognition_check
+
 
 def workbook(s, history):
     wb = Workbook()
@@ -168,6 +170,20 @@ def workbook(s, history):
             ]
             + [("Total", "", "", "", "", Decimal(t[kind.lower()]))],
         )
+    check = recognition_check(s["rows"], s["entries"], t["bridge"])
+    controls = (
+        [
+            ("Recognized income", Decimal(check["income"]), "Income and gains"),
+            ("Recognized expenses", Decimal(check["expenses"]), "Expenses and losses"),
+            (
+                "Ledger check",
+                Decimal(check["result"]),
+                "Manual recognition only • no return calculation",
+            ),
+        ]
+        if check
+        else [("Ledger check", "Pending", "Resolve mapping and recognition inputs")]
+    )
     sheet(
         "F-100 M-1 preparation",
         ["Measure", "USD", "Reference"],
@@ -191,7 +207,8 @@ def workbook(s, history):
                 - Decimal(t["negative"]),
                 "Cross-foot only, official form disabled",
             )
-        ],
+        ]
+        + controls,
     )
     sheet(
         "G-100 Research",

@@ -11,7 +11,7 @@ from sqlalchemy.exc import DBAPIError
 
 import api
 from backend.db import root
-from backend.domain import Entry, adjust, calculate
+from backend.domain import Entry, adjust, calculate, recognition_check
 from backend.ingest import money, parse
 
 sample = (root / "data/sample.csv").read_bytes()
@@ -224,6 +224,13 @@ def test_workflow(client):
     assert wb["B-100 Trial balance"]["C5"].data_type == "s"
     assert wb["F-100 M-1 preparation"]["B10"].value == 410000
     assert wb["F-100 M-1 preparation"]["B11"].value == 0
+    assert wb["F-100 M-1 preparation"]["B14"].value == 410000
+    assert c.get(path + f"?rid={rev}").json()["recognition"] == {
+        "income": "4210000.00",
+        "expenses": "3800000.00",
+        "result": "410000.00",
+    }
+    assert c.get(path).json()["recognition"] is None
     assert wb["C-120 Temporary"]["F5"].value == -40000
     assert c.get(prefix + f"/999999999/export/{rev}").status_code == 404
     assert all(
@@ -238,3 +245,33 @@ def test_workflow(client):
         files={"file": ("a.xlsx", (root / "data/sample.xlsx").read_bytes())},
     ).is_success
     assert c.get(path).json()["state"]["filename"] == "a.xlsx"
+
+
+def test_recognition_controls():
+    rows = parse("test.csv", sample)
+    assert recognition_check(rows, {}, "360000.00") is None
+    entries = {}
+    for r in rows:
+        if r["code"] in ("5300", "5400", "5800"):
+            entries[r["code"]] = adjust(
+                r,
+                Entry(
+                    code=r["code"],
+                    revision=1,
+                    facts="Fixture",
+                    basis="Test",
+                    tax="0",
+                    kind="Permanent",
+                ),
+            )
+    assert recognition_check(rows, entries, "570000.00")["expenses"] == "3640000.00"
+    with pytest.raises(ValueError, match="recognition check failed"):
+        recognition_check(rows, entries, "570000.01")
+    with pytest.raises(ValueError, match="without source"):
+        calculate(rows, {**entries, "9999": entries["5300"]})
+    entries["5300"]["delta"] = "110000.01"
+    with pytest.raises(ValueError, match="signed adjustment"):
+        calculate(rows, entries)
+    entries["5300"]["row"] = 999
+    with pytest.raises(ValueError, match="match source"):
+        calculate(rows, entries)

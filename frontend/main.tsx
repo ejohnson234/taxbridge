@@ -82,6 +82,7 @@ type Run = {
 type Workspace = {
   profile: Profile;
   state: Run | null;
+  recognition: { income: string; expenses: string; result: string } | null;
   history: { id: number; event: string; created: string; batch: number }[];
 };
 const pages = [
@@ -537,6 +538,22 @@ function App() {
                       </tr>
                     ))}
                   </Grid>
+                  <section>
+                    <h2>Ledger recognition check</h2>
+                    {w?.recognition ? (
+                      <p>
+                        Recognized income {usd(w.recognition.income)} less
+                        expenses {usd(w.recognition.expenses)} equals{" "}
+                        {usd(w.recognition.result)}. Matches the draft using
+                        manual assumptions.
+                      </p>
+                    ) : (
+                      <p>
+                        Pending until all mappings and recognition inputs are
+                        complete.
+                      </p>
+                    )}
+                  </section>
                   <details>
                     <summary>Book income sources · B-100</summary>
                     {ledger(false)}

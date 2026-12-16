@@ -140,6 +140,7 @@ def calculate(rows, entries):
     temp = subtotal(lambda a: a["kind"] == "Temporary")
     if net + plus + minus != net + perm + temp:
         raise ValueError("Cross-foot failed")
+    recognition_check(rows, entries, net + plus + minus)
     totals = {
         "debits": total,
         "credits": credits,
@@ -161,3 +162,58 @@ def calculate(rows, entries):
             "Manual assumptions and evidence require review. Approval disabled.",
         ],
     }
+
+
+def recognition_check(rows, entries, bridge):
+    """Rebuild the draft from recognized ledger amounts without summing adjustments."""
+    seen = set()
+    income = expenses = D("0.00")
+    complete = False
+    missing = False
+    for row in rows:
+        code = row["code"]
+        if code in seen:
+            raise ValueError("Duplicate source in recognition check")
+        seen.add(code)
+        kind = row["class"]
+        category = row["category"]
+        if not category:
+            missing = True
+        if kind in BS:
+            if code in entries:
+                raise ValueError("Allocation to balance sheet")
+            continue
+        complete = True
+        is_income = kind in INCOME
+        book = (D(row["credit"]) - D(row["debit"])) * (1 if is_income else -1)
+        if code in entries:
+            entry = entries[code]
+            if (
+                entry["code"] != code
+                or entry["row"] != row["row"]
+                or entry["category"] != category
+                or category in ("", "Ordinary")
+                or D(entry["book"]) != book
+            ):
+                raise ValueError("Allocation does not match source")
+            recognized = money(entry["tax"])
+            expected = recognized - book if is_income else book - recognized
+            if D(entry["delta"]) != expected:
+                raise ValueError("Incorrect signed adjustment")
+        elif category == "Ordinary":
+            recognized = book
+        else:
+            missing = True
+            continue
+        if is_income:
+            income += recognized
+        else:
+            expenses += recognized
+    if entries.keys() - seen:
+        raise ValueError("Allocation without source")
+    if missing or not complete:
+        return None
+    result = income - expenses
+    if result != D(bridge):
+        raise ValueError("Ledger recognition check failed")
+    return {"income": str(income), "expenses": str(expenses), "result": str(result)}

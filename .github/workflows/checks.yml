@@ -27,11 +27,11 @@ jobs:
         run: |
           python -m uvicorn api:app --host 0.0.0.0 --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
           npm run dev > "$RUNNER_TEMP/vite.log" 2>&1 &
-          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:5173/api/health
-          curl -fsS http://127.0.0.1:5173/api/v1/engagements
-          curl -fsS http://127.0.0.1:5173/main.tsx -o /dev/null
+      - name: Verify direct and proxied services and seeded ledger
+        run: python tests/readiness.py 2>&1 | tee "$RUNNER_TEMP/readiness.log"
+        shell: bash
       - name: Check seed, history, download and Swagger
-        run: python smoke.py 2>&1 | tee "$RUNNER_TEMP/browser.log"
+        run: python smoke.py 2>&1 | tee "$RUNNER_TEMP/smoke.log"
         shell: bash
       - name: Create engagement and prepare a workbook
         run: python tests/browser_flow.py 2>&1 | tee "$RUNNER_TEMP/browser.log"
@@ -39,12 +39,24 @@ jobs:
       - name: Report browser diagnostics
         if: failure()
         run: |
-          for log in browser vite api; do
+          for log in readiness smoke browser vite api; do
             file="$RUNNER_TEMP/$log.log"
             if test -f "$file"; then
-              tail -25 "$file" >> "$GITHUB_STEP_SUMMARY"
+              tail -100 "$file" >> "$GITHUB_STEP_SUMMARY"
               tail -15 "$file" | while read -r line; do
                 echo "::error title=$log::${line:0:240}"
               done
             fi
           done
+      - name: Preserve complete test logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: foundation-diagnostics-${{ github.run_attempt }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/api.log
+            ${{ runner.temp }}/vite.log
+            ${{ runner.temp }}/readiness.log
+            ${{ runner.temp }}/smoke.log
+            ${{ runner.temp }}/browser.log

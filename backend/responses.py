@@ -72,7 +72,14 @@ class Snapshot(BaseModel):
     event: str
 
 
+class Recognition(BaseModel):
+    income: str
+    expenses: str
+    result: str
+
+
 class Workspace(BaseModel):
+    recognition: Recognition | None
     profile: Taxpayer
     state: Snapshot | None
     history: list[History]
