@@ -7,12 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -23,12 +23,28 @@ jobs:
       - run: python api.py && python -m pytest -q
       - run: npm run lint && npm run typecheck && npm run build
       - run: python -m playwright install --with-deps chromium
-      - name: Exercise both servers
-        env:
-          CHROMIUM: ''
+      - name: Start API and Vite
         run: |
-          python -m uvicorn api:app --host 0.0.0.0 --port 8000 &
-          npm run dev &
+          python -m uvicorn api:app --host 0.0.0.0 --port 8000 > "$RUNNER_TEMP/api.log" 2>&1 &
+          npm run dev > "$RUNNER_TEMP/vite.log" 2>&1 &
           curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:5173/api/health
-          python smoke.py
-          python tests/browser_flow.py
+          curl -fsS http://127.0.0.1:5173/api/v1/engagements
+          curl -fsS http://127.0.0.1:5173/main.tsx -o /dev/null
+      - name: Check seed, history, download and Swagger
+        run: python smoke.py 2>&1 | tee "$RUNNER_TEMP/browser.log"
+        shell: bash
+      - name: Create engagement and prepare a workbook
+        run: python tests/browser_flow.py 2>&1 | tee "$RUNNER_TEMP/browser.log"
+        shell: bash
+      - name: Report browser diagnostics
+        if: failure()
+        run: |
+          for log in browser vite api; do
+            file="$RUNNER_TEMP/$log.log"
+            if test -f "$file"; then
+              tail -25 "$file" >> "$GITHUB_STEP_SUMMARY"
+              tail -15 "$file" | while read -r line; do
+                echo "::error title=$log::${line:0:240}"
+              done
+            fi
+          done

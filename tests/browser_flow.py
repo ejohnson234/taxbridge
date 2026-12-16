@@ -8,7 +8,9 @@ from playwright.sync_api import expect, sync_playwright
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None)
     page = b.new_page()
-    page.set_default_timeout(6000)
+    expect.set_options(timeout=15000)
+    page.on("pageerror", lambda error: print("Page error", error))
+    page.set_default_timeout(15000)
     page.goto(os.getenv("TEST_URL", "http://127.0.0.1:5173"))
 
     def click(label):

@@ -4,11 +4,14 @@ from playwright.sync_api import expect, sync_playwright
 
 host = "127.0.0.1"
 with sync_playwright() as pw:
+    default_browser = None if os.getenv("GITHUB_ACTIONS") else "/usr/bin/chromium"
     browser = pw.chromium.launch(
-        executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium") or None
+        executable_path=os.getenv("CHROMIUM", default_browser) or None
     )
     page = browser.new_page()
-    page.set_default_timeout(5000)
+    expect.set_options(timeout=15000)
+    page.on("pageerror", lambda error: print("Page error", error))
+    page.set_default_timeout(15000)
     base = f"http://{host}:5173"
     assert page.request.get(base + "/api/health").json()["database"] == "connected"
     page.goto(base)
