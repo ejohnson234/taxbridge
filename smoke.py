@@ -26,7 +26,14 @@ with sync_playwright() as pw:
     expect(page.locator("main")).to_contain_text("NEEDS_INFORMATION")
     page.get_by_text("Return to current", exact=False).click()
     page.get_by_text("Adjustments", exact=True).click()
-    expect(page.locator("table")).to_contain_text("($40,000.00)")
+    # The previous route contains several tables until React commits navigation.
+    expect(page.get_by_role("heading", level=1)).to_have_text("Adjustments")
+    adjustments = page.get_by_role("table").filter(
+        has=page.get_by_role("columnheader", name="Signed change")
+    )
+    depreciation = adjustments.get_by_role("row").filter(has_text="5300 · Depreciation")
+    expect(depreciation).to_have_count(1)
+    expect(depreciation.get_by_role("cell").nth(4)).to_have_text("($40,000.00)")
     with page.expect_download() as result:
         page.get_by_text("Export Excel", exact=False).click()
     assert result.value.path().stat().st_size > 10000
