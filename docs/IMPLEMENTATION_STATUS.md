@@ -1,4 +1,9 @@
-# Milestone 1 status
+# Corporate correction
+
+The [corporate requirements](CORPORATE_ENGINE.md) supersede the historical manual-only scope below. The HR-2025 workflow covers steps 1–15 of section 13 for the [documented subset](tax_research/2025.md). Local verification includes fresh migrations, 85 backend tests, both browser workflows and workbook inspection. See [control figures](TESTING.md). The broader milestone remains partial, including authenticated review, expanded taxpayer scenarios and multi-year assets.
+
+## Historical foundation assessment before US-C-2025.1
+
 
 Baseline was a README commit and uncommitted Vite JavaScript, FastAPI, a PostgreSQL table with annual totals and a smoke test. The original sample had no trial balance, allocation ledger, verified rules or version history. The proxy and services remain. The old totals endpoint and year switch were retired. This is a **partial milestone**.
 

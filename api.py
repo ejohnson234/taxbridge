@@ -1,4 +1,5 @@
 import os
+from hashlib import sha256
 from pathlib import Path
 
 from fastapi import APIRouter, FastAPI, HTTPException, Request, Response, UploadFile
@@ -9,6 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
+from backend.authority import SCOPE_FACTS
+from backend.authority import library as active_rules
+from backend.corporate import Filing, Plan, Submission, assess
 from backend.db import engagement, engine, root, run
 from backend.domain import (
     RULES,
@@ -96,7 +100,39 @@ def sample(kind: str):
     return FileResponse(root / "data" / ("sample." + kind), filename="sample." + kind)
 
 
-@router.get("/rules")
+@router.get("/corporate")
+def corporate_config():
+    return {
+        "rules": active_rules(),
+        "facts": SCOPE_FACTS,
+        "example": Plan.model_validate_json(
+            (root / "data/corporate.json").read_bytes()
+        ),
+        "digest": sha256((root / "data/corporate.csv").read_bytes()).hexdigest(),
+    }
+
+
+@router.post("/eligibility")
+def eligibility(item: Filing):
+    return assess(item)
+
+
+@router.post("/engagements/{eid}/corporate")
+def corporate(eid: int, item: Submission) -> int:
+    with engine.begin() as db:
+        return change(db, eid, item)
+
+
+@router.get("/samples/corporate/csv")
+def corporate_sample():
+    return FileResponse(root / "data/corporate.csv", filename="corporate.csv")
+
+
+@router.get(
+    "/rules",
+    deprecated=True,
+    description="Archived manual draft rule placeholders. Use /api/v1/corporate for active rules.",
+)
 def library() -> list[Research]:
     return RULES
 
@@ -194,7 +230,7 @@ def export(eid: int, rid: int):
 app.include_router(router)
 
 
-def seed():
+def seed_manual():
     with engine.begin() as db:
         if db.scalar(
             select(engagement.c.id).where(engagement.c.reference == "JR-2025")
@@ -231,6 +267,28 @@ def seed():
                     else "",
                 ),
             )
+
+
+def seed():
+    seed_manual()
+    with engine.begin() as db:
+        if db.scalar(
+            select(engagement.c.id).where(engagement.c.reference == "HR-2025")
+        ):
+            return
+        eid = create(
+            db,
+            Profile(
+                name="Harbor Ridge Supply Inc.",
+                reference="HR-2025",
+                facts="Fictional US distributor. Calendar 2025, standalone domestic accrual C corporation. See corporate workpapers for attestations and elections.",
+            ),
+        )
+        rev = ingest(
+            db, eid, "corporate.csv", (root / "data/corporate.csv").read_bytes(), 0
+        )
+        plan = Plan.model_validate_json((root / "data/corporate.json").read_bytes())
+        change(db, eid, Submission(revision=rev, plan=plan))
 
 
 if __name__ == "__main__":

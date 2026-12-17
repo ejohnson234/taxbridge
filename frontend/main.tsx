@@ -1,3 +1,4 @@
+import { Corporate, type Config, type Result } from "./Corporate";
 import type React from "react";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -65,6 +66,7 @@ type Row = {
 };
 type Entry = Record<string, string>;
 type Run = {
+  corporate?: Result;
   revision: number;
   profile: Profile;
   rows: Row[];
@@ -93,6 +95,14 @@ const pages = [
   "M-1 preparation",
   "Rule library",
   "History & export",
+  "Taxpayer eligibility",
+  "Automatic rules",
+  "Fixed assets",
+  "Schedule M-1",
+  "Form 1120",
+  "Federal tax",
+  "Timing rollforward",
+  "Permanent differences",
 ];
 function usd(value: string) {
   const [whole, fraction] = value.replace("-", "").split(".");
@@ -143,7 +153,14 @@ function App() {
     queryKey: ["list"],
     queryFn: () => request<Profile[]>("/engagements"),
   });
-  const eid = selection || list.data?.[0]?.id || 0,
+  const requested = new URLSearchParams(window.location.search).get(
+    "engagement",
+  );
+  const eid =
+      selection ||
+      list.data?.find((p) => p.reference === requested)?.id ||
+      list.data?.[0]?.id ||
+      0,
     path = "/engagements/" + eid;
   const work = useQuery({
     queryKey: ["work", eid, rid],
@@ -152,7 +169,7 @@ function App() {
   });
   const rules = useQuery({
     queryKey: ["rules"],
-    queryFn: () => request<Entry[]>("/rules"),
+    queryFn: () => request<Config>("/corporate"),
   });
   const w = work.data,
     s = w?.state,
@@ -349,8 +366,10 @@ function App() {
         </div>
         {s && (
           <p className="warning">
-            Official Schedule M-1 and automatic tax treatments disabled pending
-            research. {s.issues.length} open data issues. No approval or filing.
+            {s.corporate
+              ? "2025 regular tax draft • review required."
+              : "Manual draft. Use Taxpayer eligibility to begin the corporate workflow."}{" "}
+            {s.issues.length} open data issues. No approval or filing.
           </p>
         )}
         <fieldset key={eid + "-" + s?.revision} disabled={busy || !!rid}>
@@ -373,10 +392,23 @@ function App() {
                   </section>
                   <section>
                     <h2>Preparation summary</h2>
+                    {s.corporate ? (
+                      <p>
+                        Form 1120 line 28 ·{" "}
+                        {usd(s.corporate.schedules.return["28"])} · Regular
+                        federal tax{" "}
+                        <b>{usd(s.corporate.schedules.tax.regular)}</b>
+                      </p>
+                    ) : (
+                      <p>
+                        Select HR-2025 for a calculated example or import the
+                        corporate CSV in a new engagement.
+                      </p>
+                    )}
                     <p>
                       {s.mapped} of {s.rows.length} mapped · {entries.length}{" "}
-                      manual adjustments · {usd(t.positive)} increases ·{" "}
-                      {usd(t.negative)} decreases
+                      {s.corporate ? "automated" : "manual"} adjustments ·{" "}
+                      {usd(t.positive)} increases · {usd(t.negative)} decreases
                     </p>
                     {s.issues.map((x) => (
                       <p key={x}>{x}</p>
@@ -435,6 +467,7 @@ function App() {
                     accept=".csv,.xlsx"
                   />
                   <button type="submit">Import</button>
+                  <a href={base + "/samples/corporate/csv"}>Corporate CSV</a>
                   <a href={base + "/samples/csv"}>Sample CSV</a>
                   <a href={base + "/samples/xlsx"}>Sample Excel</a>
                 </form>
@@ -455,12 +488,13 @@ function App() {
             <>
               <p>
                 B-120 · Saving a mapping removes any existing allocation for
-                that account. Reassess it after saving.
+                that account. For a corporate run, all automated schedules reset
+                and must be recomputed.
               </p>
               {ledger(true)}
             </>
           )}
-          {page === 3 && s && (
+          {page === 3 && s && !s.corporate && (
             <section>
               <h2>C-100 · Manual recognition</h2>
               <p>
@@ -512,7 +546,7 @@ function App() {
               )}
             </section>
           )}
-          {(page === 3 || page === 4) && s && t && (
+          {(page === 3 || page === 4 || page === 14) && s && t && (
             <>
               {page === 4 && (
                 <>
@@ -545,7 +579,7 @@ function App() {
                         Recognized income {usd(w.recognition.income)} less
                         expenses {usd(w.recognition.expenses)} equals{" "}
                         {usd(w.recognition.result)}. Matches the draft using
-                        manual assumptions.
+                        saved recognition inputs.
                       </p>
                     ) : (
                       <p>
@@ -571,63 +605,66 @@ function App() {
                   "Review",
                 ]}
               >
-                {entries.map((a) => (
-                  <tr key={a.code}>
-                    <td>
-                      <details>
-                        <summary>
-                          {a.code} · {a.category}
-                        </summary>
-                        Row {a.row} ·{" "}
-                        {s.rows.find((r) => r.code === a.code)?.source} ·{" "}
-                        {a.origin} · {a.method}
-                        <br />
-                        {a.facts} · {a.basis} · {a.timing} {a.reversal}
-                      </details>
-                    </td>
-                    <td>{a.kind}</td>
-                    {["book", "tax", "delta"].map((k) => (
-                      <td className="money" key={k}>
-                        {usd(a[k])}
+                {entries
+                  .filter((a) => page !== 14 || a.kind === "Permanent")
+                  .map((a) => (
+                    <tr key={a.code}>
+                      <td>
+                        <details>
+                          <summary>
+                            {a.code} · {a.category}
+                          </summary>
+                          Row {a.row} ·{" "}
+                          {s.rows.find((r) => r.code === a.code)?.source} ·{" "}
+                          {a.origin} · {a.method}
+                          <br />
+                          {a.facts} · {a.basis} · {a.timing} {a.reversal}
+                        </details>
                       </td>
-                    ))}
-                    <td>
-                      {a.status}
-                      {page === 3 && (
-                        <form onSubmit={submit("remove", a.code)}>
-                          <button type="submit">Remove</button>
-                        </form>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                      <td>{a.kind}</td>
+                      {["book", "tax", "delta"].map((k) => (
+                        <td className="money" key={k}>
+                          {usd(a[k])}
+                        </td>
+                      ))}
+                      <td>
+                        {a.status}
+                        {page === 3 && !s.corporate && (
+                          <form onSubmit={submit("remove", a.code)}>
+                            <button type="submit">Remove</button>
+                          </form>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
               </Grid>
             </>
           )}
-          {page === 5 && (
-            <>
-              <p>
-                US federal · 2025 · Research targets only. No verified
-                authorities.
-              </p>
-              {rules.error?.message}
-              <Grid
-                headers={["Version", "Candidate", "Facts required", "Status"]}
-              >
-                {rules.data?.map((r) => (
-                  <tr key={r.id}>
-                    <td>
-                      {r.id} v{r.version}
-                    </td>
-                    <td>
-                      <a href={r.url}>{r.name}</a>
-                    </td>
-                    <td>{r.requires}</td>
-                    <td>{r.status}</td>
-                  </tr>
-                ))}
-              </Grid>
-            </>
+          {rules.error?.message}
+          {rules.data && (s || page === 5) && (
+            <Corporate
+              page={page}
+              config={rules.data}
+              rows={s?.rows ?? []}
+              digest={s?.digest ?? ""}
+              result={s?.corporate}
+              usd={usd}
+              assess={(f) => request("/eligibility", f)}
+              calculate={async (plan) => {
+                wait(true);
+                try {
+                  await request(path + "/corporate", {
+                    plan,
+                    revision: s?.revision,
+                  });
+                  await client.invalidateQueries({ queryKey: ["work", eid] });
+                  notify("Saved • 2025 corporate calculation");
+                  go("/12");
+                } finally {
+                  wait(false);
+                }
+              }}
+            />
           )}
         </fieldset>
         {page === 6 && w && (

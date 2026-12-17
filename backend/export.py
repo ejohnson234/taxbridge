@@ -178,7 +178,9 @@ def workbook(s, history):
             (
                 "Ledger check",
                 Decimal(check["result"]),
-                "Manual recognition only • no return calculation",
+                "Direct ledger recognition"
+                if s.get("corporate")
+                else "Manual recognition only • no return calculation",
             ),
         ]
         if check
@@ -205,7 +207,9 @@ def workbook(s, history):
                 - Decimal(t["net"])
                 - Decimal(t["positive"])
                 - Decimal(t["negative"]),
-                "Cross-foot only, official form disabled",
+                "Arithmetic cross-foot"
+                if s.get("corporate")
+                else "Cross-foot only, official form disabled",
             )
         ]
         + controls,
@@ -225,6 +229,188 @@ def workbook(s, history):
         ["Run", "Detail", "Time", "Import"],
         [(i, e, d.isoformat(), b) for i, e, d, b in history],
     )
+    if c := s.get("corporate"):
+        plan = c["plan"]
+        sheet(
+            "A-110 Eligibility",
+            ["Field", "Detail"],
+            list(plan["filing"].items())
+            + list(c["assessment"].items())
+            + [(k, c["scope"][k]) for k in plan["confirmations"]],
+        )
+        for key, title in [
+            ("m1", "F-110 Schedule M-1"),
+            ("return", "F-120 Form 1120"),
+            ("4562", "D-110 Form 4562"),
+            ("tax", "F-130 Regular tax"),
+        ]:
+            sheet(
+                title,
+                ["Line", "Detail", "USD"],
+                [
+                    (line, c["labels"][key][line], Decimal(c["schedules"][key][line]))
+                    for line in c["order"][key]
+                ],
+            )
+        sheet(
+            "C-100 Recognition",
+            [
+                "Account",
+                "Row",
+                "Source",
+                "Rule",
+                "Book",
+                "Recognized",
+                "1120",
+                "M-1",
+                "Reference",
+                "Facts",
+            ],
+            [
+                (
+                    r["code"],
+                    r["row"],
+                    r["source"],
+                    r["rule"],
+                    Decimal(r["book"]),
+                    Decimal(r["recognized"]),
+                    r["line"],
+                    r["m1"],
+                    r["authority"],
+                    r["evidence"],
+                )
+                for r in c["records"]
+            ],
+        )
+        sheet(
+            "C-130 Timing",
+            [
+                "Account",
+                "Source",
+                "Opening",
+                "Originated",
+                "Reversed",
+                "Closing",
+                "Book carrying",
+                "Tax basis",
+                "Notes",
+            ],
+            [
+                (
+                    r["code"],
+                    r["source"],
+                    *[
+                        Decimal(r[k])
+                        for k in (
+                            "opening",
+                            "origination",
+                            "reversal",
+                            "closing",
+                            "carrying",
+                            "basis",
+                        )
+                    ],
+                    r["expected"],
+                )
+                for r in c["roll"]
+            ],
+        )
+        sheet(
+            "D-100 Assets",
+            [
+                "ID",
+                "Detail",
+                "Class",
+                "Source",
+                "Acquired",
+                "In service",
+                "Cost",
+                "Tax basis",
+                "Use %",
+                "Book years",
+                "Recovery",
+                "Method",
+                "Bonus choice",
+                "§179",
+                "Bonus",
+                "MACRS",
+                "Book YTD and LTD",
+                "Tax YTD and LTD",
+                "Carrying",
+                "Remaining",
+                "Difference",
+                "Cost account",
+                "Accumulated account",
+                "GDS rate",
+            ],
+            [
+                (
+                    a["identifier"],
+                    a["description"],
+                    a["property"],
+                    a["code"],
+                    a["acquired"],
+                    a["service"],
+                    Decimal(a["cost"]),
+                    Decimal(a["basis"]),
+                    Decimal(a["use"]),
+                    a["life"],
+                    a["period"],
+                    a["method"],
+                    a["bonus"],
+                    *[
+                        Decimal(a[k])
+                        for k in (
+                            "election",
+                            "special",
+                            "regular",
+                            "book",
+                            "tax",
+                            "book_carrying",
+                            "remaining",
+                            "difference",
+                        )
+                    ],
+                    a["cost_account"],
+                    a["accumulated_account"],
+                    a["rate"],
+                )
+                for a in c["assets"]
+            ],
+        )
+        sheet(
+            "G-120 Primary sources",
+            ["Rule", "Version", "Verified", "URL"],
+            [
+                (r["id"], r["version"], r["verified"], url)
+                for r in c["rules"]
+                for url in r.get("links", [r["url"]])
+            ],
+        )
+        sheet(
+            "G-110 Authority details",
+            ["ID", "Reference", "Method", "Verified", "Version", "URL"],
+            [
+                (
+                    r["id"],
+                    r["authority"],
+                    r["method"],
+                    r["verified"],
+                    r["version"],
+                    r["url"],
+                )
+                for r in c["rules"]
+            ],
+        )
+        sheet(
+            "A-120 Evidence",
+            ["Account", "Rule", "Facts"],
+            [
+                (code, src["rule"], fact)
+                for code, src in plan["sources"].items()
+                for fact in [src["evidence"], *src["confirmed"]]
+            ],
+        )
     buf = BytesIO()
     wb.save(buf)
     return buf.getvalue()

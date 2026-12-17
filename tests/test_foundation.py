@@ -1,40 +1,18 @@
-from contextlib import contextmanager
 from decimal import Decimal
 from io import BytesIO
 from uuid import uuid4
 
 import pytest
-from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
-import api
 from backend.db import root
 from backend.domain import Entry, adjust, calculate, recognition_check
 from backend.ingest import money, parse
 
 sample = (root / "data/sample.csv").read_bytes()
 prefix = "/api/v1/engagements"
-
-
-@pytest.fixture
-def client(monkeypatch):
-    with api.engine.connect() as conn:
-        tx = conn.begin()
-
-        class Transaction:
-            @contextmanager
-            def begin(self):
-                with conn.begin_nested():
-                    yield conn
-
-            connect = begin
-
-        monkeypatch.setattr(api, "engine", Transaction())
-        with TestClient(api.app) as client:
-            yield client, conn
-        tx.rollback()
 
 
 @pytest.mark.parametrize("ext", ["csv", "xlsx"])

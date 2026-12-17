@@ -209,3 +209,45 @@ summary {
     padding: 0 14px 40px;
   }
 }
+aside {
+  overflow-y: auto;
+}
+aside a {
+  padding: 7px 12px;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.check {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 12px 0;
+}
+.paper {
+  background: white;
+  border: 1px solid #d8e5e3;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 9px 0;
+}
+.paper summary {
+  font-weight: 600;
+  text-decoration: none;
+}
+.paper label {
+  margin: 10px 0;
+}
+.paper input,
+.inputs input {
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  aside {
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+}

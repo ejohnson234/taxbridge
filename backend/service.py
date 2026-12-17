@@ -4,6 +4,7 @@ from hashlib import sha256
 from fastapi import HTTPException
 from sqlalchemy import select
 
+from .corporate import Submission, evaluate
 from .db import allocation, batch, company, engagement, ledger, run
 from .domain import RULES, SCOPE, Entry, Facts, Mapping, adjust, calculate
 from .ingest import parse
@@ -72,6 +73,15 @@ def save(db, state, event):
         method="Bridge v1 • exact cents, no rounding",
         actor="Local preparer",
     )
+    if "corporate" in state:
+        state.update(
+            method=state["corporate"]["version"] + " • half-up cents",
+            limitations=[
+                "Limited 2025 draft • review required",
+                "Regular tax only. No liability, credits, CAMT or filing.",
+            ],
+            rules=state["corporate"]["rules"],
+        )
     rid = db.scalar(
         run.insert()
         .values(batch=state["batch"], event=event, snapshot=state)
@@ -142,6 +152,22 @@ def change(db, eid, item):
     s = current(db, eid)
     if s["revision"] != item.revision:
         raise HTTPException(409, "Stale revision. Refresh and retry.")
+    if isinstance(item, Submission):
+        if any(a["origin"].startswith("Manual") for a in s["entries"].values()):
+            raise HTTPException(
+                409,
+                "Remove manual allocations before switching to automated computation",
+            )
+        s["entries"], s["corporate"] = evaluate(s["rows"], item.plan, item.revision)
+        return save(db, s, "Compute 2025 M-1, 4562 and 1120")
+    if "corporate" in s:
+        if not isinstance(item, (Mapping, Facts)):
+            raise HTTPException(
+                409, "Revise the corporate plan or change facts to start a manual draft"
+            )
+        s.pop("corporate")
+        s["entries"] = {}
+        s["rules"] = RULES
     if isinstance(item, Facts):
         s["profile"]["facts"] = item.facts
         s["entries"] = {}

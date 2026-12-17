@@ -39,18 +39,23 @@ jobs:
         id: browser
         run: python tests/browser_flow.py 2>&1 | tee "$RUNNER_TEMP/browser.log"
         shell: bash
+      - name: Verify corporate elections, Schedule M-1, Form 1120 and Excel
+        id: corporate
+        run: python tests/corporate_flow.py 2>&1 | tee "$RUNNER_TEMP/corporate.log"
+        shell: bash
       - name: Report browser diagnostics
         if: failure()
         run: |
-          for log in readiness smoke browser vite api; do
+          for log in readiness smoke browser corporate vite api; do
             file="$RUNNER_TEMP/$log.log"
             if test -f "$file"; then
               tail -100 "$file" >> "$GITHUB_STEP_SUMMARY"
             fi
           done
-          for log in readiness smoke browser; do
+          for log in readiness smoke browser corporate; do
             if [[ "$log" == readiness && "${{ steps.readiness.outcome }}" == failure ||
                   "$log" == smoke && "${{ steps.smoke.outcome }}" == failure ||
+                  "$log" == corporate && "${{ steps.corporate.outcome }}" == failure ||
                   "$log" == browser && "${{ steps.browser.outcome }}" == failure ]]; then
               tail -20 "$RUNNER_TEMP/$log.log" | while read -r line; do
                 echo "::error title=$log::${line:0:240}"
@@ -69,3 +74,4 @@ jobs:
             ${{ runner.temp }}/readiness.log
             ${{ runner.temp }}/smoke.log
             ${{ runner.temp }}/browser.log
+            ${{ runner.temp }}/corporate.log

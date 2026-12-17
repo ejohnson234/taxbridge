@@ -27,11 +27,11 @@ class Research(BaseModel):
     id: str
     name: str
     year: int
-    version: int
+    version: int | str
     status: str
     requires: str
     authority: str
-    verified: None
+    verified: str | None
     url: str
 
 
@@ -53,7 +53,22 @@ class Totals(BaseModel):
     bridge: str
 
 
+class CorporateResult(BaseModel):
+    version: str
+    plan: dict
+    assessment: dict
+    records: list[dict]
+    roll: list[dict]
+    assets: list[dict]
+    order: dict[str, list[str]]
+    scope: dict[str, str]
+    labels: dict[str, dict[str, str]]
+    schedules: dict[str, dict[str, str]]
+    rules: list[dict]
+
+
 class Snapshot(BaseModel):
+    corporate: CorporateResult | None = None
     model_config = ConfigDict(extra="allow")
     revision: int
     profile: Taxpayer

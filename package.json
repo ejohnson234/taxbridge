@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "biome lint frontend/main.tsx --diagnostic-level=warn",
+    "lint": "biome lint frontend/main.tsx frontend/Corporate.tsx --diagnostic-level=warn",
     "typecheck": "tsc"
   },
   "devDependencies": {
