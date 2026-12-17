@@ -1,0 +1,49 @@
+# Source register • 2025
+
+Retrieved 2026-12-17. These hashes identify the downloaded source bytes, including surrounding HTML for eCFR. Dynamic page presentation may change. Use the 2024 edition of Title 26 together with the enacted amendments detailed in [the 2025 register](2025.md).
+
+| Source | SHA-256 |
+|---|---|
+| [r103-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.103-1>) | `991fffa015335bd10384f41e785f2a448dafaa8228cbacb9594c47d5048ddaee` |
+| [r11-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.11-1>) | `8b7eec331ca508f29b8ea57cee8a93d07162103ce555aaae72c3544f3793b41d` |
+| [r162-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.162-1>) | `b12dd06c188ac86bfb81d5d225fd5db714ac9c331fbc6a57162fc4097438b0e2` |
+| [r162-21](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.162-21>) | `22b2bbdfcfd6beaa7d50154bc16ff1c3f2ea7ae25c5dd38a54da99d3f3ac2cc9` |
+| [r164-2](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.164-2>) | `1d616bb6a261d518218c3946a08adde79feadddc7459ae0e3ab70ec6a857a973` |
+| [r164-3](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.164-3>) | `3c9445c72af53274a3b821a916f0f8ebd24bb13f918142da0d4c8da179abb6a0` |
+| [r166-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.166-1>) | `50e2d0059fa61d495b4ebc4dbbc7dcc74443270e305f657508f8e2ce3d6355fb` |
+| [r166-2](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.166-2>) | `24e9a540146ae940fbeb5ada6cd34afe08edc7fad2716b7d7f5338c2d299ff1d` |
+| [r168(d)-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.168(d)-1>) | `d0e7869cd0476e959df213fc57159f7f61afe644c69c2fe04be636fcd7777423` |
+| [r168(k)-2](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.168(k)-2>) | `a9c6014119dfd996f27915bca035df0b2a4d6d9faf5314a64395504d01bf1745` |
+| [r179-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.179-1>) | `d7ebee761192d9ea6f909e426608e523a47fb58dbd8e08923561cfaa26c5e153` |
+| [r179-2](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.179-2>) | `5db8edf3eeb6f3810a91fe66a587d81f88e36eb35ac9eccb6bb99451ca1280a8` |
+| [r179-4](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.179-4>) | `63579b150f24b9d77d1c0e59d06cf2656e66f607536eaa08c3dc9b9ac5309903` |
+| [r263(a)-4](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.263(a)-4>) | `ad4b335697e701f97b99657a27f0f7480cd920616856b6f7de5b0faf265e568a` |
+| [r274-11](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.274-11>) | `816b7f667a6778a0ab0fd5cb4d2c2f78fd3f72cebdfb3e52a39ad43df006de72` |
+| [r274-12](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.274-12>) | `03d1200338724be61e36dfd298401328a13a15772a200571498beda4c2485724` |
+| [r275-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.275-1>) | `fd24d5210bfe9de2bead6b1b5214657cbac22814439582acbb20f9b837291cd6` |
+| [r461-1](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.461-1>) | `6c6518627a84781c8aa8e595fa67fb4590f53e8ae8334b236cf98b2c21d46247` |
+| [r461-4](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.461-4>) | `b72d0715a6f09686c653b367b955f7fd55cb2f1b480de171ad1427ab46f58249` |
+| [r6012-2](<https://www.ecfr.gov/on/2025-12-31/title-26/section-1.6012-2>) | `299cc004a47661fece1015f23e9f2ec865886765458cf837baa7fe775b01858f` |
+| [pl](<https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf>) | `42f86c3d408bccb1a663c11a51a90d207b3dbc25e689240da51726154be51c8b` |
+| [s103](<https://www.govinfo.gov/link/uscode/26/103?year=2024>) | `bfe0a14cf6ba351e6b4e53796228c82b3e0fa9cf4f3283a398fff452119082b6` |
+| [s11](<https://www.govinfo.gov/link/uscode/26/11?year=2024>) | `b1ea9977943ea0cd8c6dc9d43781ed54ed4e4349416758773456f3dd6dba745e` |
+| [s162](<https://www.govinfo.gov/link/uscode/26/162?year=2024>) | `6b69b5393c11ac00fc599d489e9fe1c1c1c1d56eb833153502e9995ce7e724d4` |
+| [s164](<https://www.govinfo.gov/link/uscode/26/164?year=2024>) | `b238993337e68677a5c3ef6f46ae844d3b5385fbbf5cff4fca506ef59c9208eb` |
+| [s166](<https://www.govinfo.gov/link/uscode/26/166?year=2024>) | `2961786c28ad3c2dddd4ba9e85d52b4af5a5782e9ad680afb8f2a7a540e62c2f` |
+| [s167](<https://www.govinfo.gov/link/uscode/26/167?year=2024>) | `60d5d362af954ab78397ebb989393e9b7cbf7c1376c907d5aa49783a1207ed7a` |
+| [s168](<https://www.govinfo.gov/link/uscode/26/168?year=2024>) | `ef8871cb191ec4f37794e6f8e0369c82640411b21ce3b646ecd456fa5ea51b0f` |
+| [s179](<https://www.govinfo.gov/link/uscode/26/179?year=2024>) | `91bb8683855a44783133329d7769a0dcd9236797e61610fee50b0cf03cd76a77` |
+| [s263](<https://www.govinfo.gov/link/uscode/26/263?year=2024>) | `3280d41e006a5c9b9a871d52c74e7d8806c8c8c3c59bd4a6af588111690621d6` |
+| [s265](<https://www.govinfo.gov/link/uscode/26/265?year=2024>) | `36014584ccbc2395cfea0adad68c5a874c914fe15b0c61a5efd3d14f41cd7d54` |
+| [s274](<https://www.govinfo.gov/link/uscode/26/274?year=2024>) | `31d382a776d61ecf16f28b046347d768c7c6629e5ae1a37f93c6060662bdaa8c` |
+| [s275](<https://www.govinfo.gov/link/uscode/26/275?year=2024>) | `40c64b7dc6ab417d0c6386af161be916fb421ce20df5d7f079c96641e8007bf7` |
+| [s461](<https://www.govinfo.gov/link/uscode/26/461?year=2024>) | `c2ce88c40c88a2bee16f2f09dcbdfd79fa6b4a3b915490f520fde4cd16d50331` |
+| [s6012](<https://www.govinfo.gov/link/uscode/26/6012?year=2024>) | `5c3200dc6284fdce590196522a517f5b9c4c356b08815ba16ce5a9369e63631b` |
+| [s61](<https://www.govinfo.gov/link/uscode/26/61?year=2024>) | `9c9d1fca5ab4481f6cbf4c6b174724280f9799fb6b644197d0cde168212a9234` |
+| [notice](<https://www.irs.gov/pub/irs-drop/n-26-11.pdf>) | `63d3a38069aebd856c4d34624f20bf21e1b30eb79bbaf477083999c8129c1f98` |
+| [f1120](<https://www.irs.gov/pub/irs-prior/f1120--2025.pdf>) | `016c7fb4042a565c23a98014b17019af7ddc89e3260dd3f926b84d6688b7be6e` |
+| [f4562](<https://www.irs.gov/pub/irs-prior/f4562--2025.pdf>) | `c05f9d1f5e26b1b21e18b0a13adbbcd3d568bb9f3ca53bd7bba7c795c7799b4a` |
+| [i1120](<https://www.irs.gov/pub/irs-prior/i1120--2025.pdf>) | `49476a6f69a38a0fdb96fea1d66ddc936404e9b2eebb249da8e20830b0743358` |
+| [i1120sm3](<https://www.irs.gov/pub/irs-prior/i1120sm3--2025.pdf>) | `0bf816d0448089bbaa68f6a4adabea4b27ab4fccb847bae99ecb03031bc04209` |
+| [i4562](<https://www.irs.gov/pub/irs-prior/i4562--2025.pdf>) | `5c1c95b78d557130f2afa0bd192bef352ef65e42ae6210fbc457f1c7ff086020` |
+| [p946](<https://www.irs.gov/pub/irs-prior/p946--2025.pdf>) | `07fadfb2a6ee34767d77b9a2d3a28413c4afa2d0bd2f0488fd6a4b1b9b5904c4` |

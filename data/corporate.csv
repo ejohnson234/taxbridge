@@ -1,0 +1,31 @@
+code,description,class,debit,credit,category,source
+1000,Cash,Asset,555000,0,Balance sheet,Bank 12
+1100,Trade receivables,Asset,740000,0,Balance sheet,AR 12
+1110,Allowance,Asset,0,10000,Balance sheet,AR 13
+1200,Inventory,Asset,990000,0,Balance sheet,INV 12
+1300,Property insurance prepaid,Asset,40000,0,Balance sheet,Policy 2026
+1500,Server equipment,Asset,600000,0,Balance sheet,FA 1
+1510,Accumulated depreciation,Asset,0,110000,Balance sheet,FA 2
+1600,Deposits,Asset,10000,0,Balance sheet,DEP 1
+1700,Municipal investment,Asset,200000,0,Balance sheet,Bond 1
+2000,Accounts payable,Liability,0,320000,Balance sheet,AP 12
+2100,Accrued compensation,Liability,0,60000,Balance sheet,PAY 12
+2110,Property tax payable,Liability,0,30000,Balance sheet,Assessment 25
+2200,Notes payable,Liability,0,520000,Balance sheet,Loan 1
+3000,Common stock,Equity,0,500000,Balance sheet,EQ 1
+3100,Opening retained earnings,Equity,0,1220000,Balance sheet,EQ 2
+4000,Supply sales,Revenue,0,4200000,Ordinary,Sales register
+4100,Bank interest,Revenue,0,10000,Ordinary,Bank 13
+4200,Municipal bond interest,Revenue,0,5000,Interest,Bond 1
+5000,Cost of goods sold,Expense,2500000,0,Ordinary,INV 13
+5100,Payroll,Expense,640000,0,Ordinary,PAY 13
+5110,Officer compensation,Expense,100000,0,Ordinary,Officer ledger
+5200,Operating expenses,Expense,350000,0,Ordinary,GL 52
+5300,Book depreciation,Expense,110000,0,Depreciation,FA 3
+5400,Customer meals,Expense,20000,0,Meals,ME 1
+5500,Client sports tickets,Expense,6000,0,Other difference,ME 2
+5510,Civil fine,Expense,4000,0,Penalty,Order 25
+5600,Bad debt provision,Expense,10000,0,Other difference,AR 14
+5700,Personal property tax,Expense,30000,0,Accrual,Assessment 25
+5800,Federal income tax expense,Expense,80000,0,Federal tax,TX 1
+5900,Insurance premium deferral,Expense,0,0,Other difference,Policy 2026

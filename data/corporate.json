@@ -1,0 +1,158 @@
+{
+  "filing": {
+    "entity": "Domestic C corporation",
+    "period": "Calendar",
+    "year": 2025,
+    "assets": "3015000",
+    "receipts": "4210000",
+    "consolidated": false,
+    "exempt": false,
+    "special_return": false,
+    "voluntary_m3": false,
+    "question13": false
+  },
+  "confirmations": [
+    "accrual",
+    "ordinary",
+    "complete",
+    "costs",
+    "interest",
+    "active",
+    "nol",
+    "special",
+    "regimes",
+    "assets",
+    "timing"
+  ],
+  "sources": {
+    "4000": {
+      "rule": "1a",
+      "evidence": "Domestic wholesale sales. No returns.",
+      "confirmed": []
+    },
+    "4100": {
+      "rule": "5",
+      "evidence": "Taxable bank deposit interest outside active business.",
+      "confirmed": []
+    },
+    "4200": {
+      "rule": "municipal",
+      "evidence": "Registered local school GO bond, $200,000 at par, 2.5% exempt coupon. No related debt.",
+      "confirmed": [
+        "Registered US state or local general obligation bond, exemption documented",
+        "No private activity, arbitrage, market discount, premium or related expenses"
+      ]
+    },
+    "5000": {
+      "rule": "2",
+      "evidence": "Opening $900,000 + purchases $2,590,000 less closing $990,000. No equipment allocation.",
+      "confirmed": []
+    },
+    "5100": {
+      "rule": "13",
+      "evidence": "Non-officer payroll records, all services performed.",
+      "confirmed": []
+    },
+    "5110": {
+      "rule": "12",
+      "evidence": "1125-E support, sole officer full-time operations manager.",
+      "confirmed": []
+    },
+    "5200": {
+      "rule": "26",
+      "evidence": "Office services $300,000 and utilities $50,000 consumed in 2025.",
+      "confirmed": []
+    },
+    "5300": {
+      "rule": "depreciation",
+      "evidence": "FA 1 • new server system. Election statement elects transition allowance and $20,000 §179.",
+      "confirmed": [
+        "New US business equipment purchased from unrelated seller, original use, no prior binding contract",
+        "No ADS, listed, leased, used, self-constructed, floor-plan, tax-exempt use or other exception",
+        "No other elections or basis adjustments. Elections documented by class and filed timely where required",
+        "Full-month straight-line books, no residual, no cost recovery elsewhere"
+      ],
+      "reversal": "Future book charges exceed remaining tax deductions over asset life.",
+      "assets": [
+        {
+          "identifier": "SRV-01",
+          "description": "Warehouse computer system",
+          "cost_account": "1500",
+          "accumulated_account": "1510",
+          "acquired": "2025-01-24",
+          "service": "2025-02-01",
+          "cost": "600000",
+          "basis": "600000",
+          "life": 5,
+          "use": "100",
+          "property": "Computer",
+          "bonus": "40% transition",
+          "election": "20000"
+        }
+      ]
+    },
+    "5400": {
+      "rule": "meal",
+      "evidence": "ME 1 • itemized customer lunches attended by sales staff for order negotiations.",
+      "confirmed": [
+        "Ordinary substantiated client meal with employee present",
+        "Not lavish, separately purchased, no entertainment",
+        "No §274 exceptions, reimbursement, DOT or other special limit"
+      ]
+    },
+    "5500": {
+      "rule": "entertainment",
+      "evidence": "ME 2 • client sports tickets only, no meals.",
+      "confirmed": [
+        "Client entertainment only, no separately stated food",
+        "No §274(e) exception or compensation inclusion"
+      ]
+    },
+    "5510": {
+      "rule": "fine",
+      "evidence": "Order 25 • government civil penalty paid for a parking ordinance violation, no restitution.",
+      "confirmed": [
+        "Punitive fine paid to US government for law violation under 2025 order",
+        "No restitution, remediation, compliance, tax, interest or private suit exception"
+      ]
+    },
+    "5600": {
+      "rule": "reserve",
+      "evidence": "AR 14 • general estimate, no specific write-offs.",
+      "confirmed": [
+        "Nonbank trade receivable previously taxed, allowance estimate only",
+        "No identified worthlessness, charge-off, opening reserve or special method"
+      ],
+      "related": "1110",
+      "reversal": "On specific worthlessness or reserve release."
+    },
+    "5700": {
+      "rule": "accrued",
+      "evidence": "Assessment 25 • tax on inventory value, due March 2026.",
+      "confirmed": [
+        "Fixed uncontested annual ad valorem business personal property tax, accrued and unpaid",
+        "No recurring item exception, capitalization or special timing method"
+      ],
+      "related": "2110",
+      "reversal": "On payment in March 2026."
+    },
+    "5800": {
+      "rule": "federal",
+      "evidence": "TX 1 • current federal book estimate before return true-up.",
+      "confirmed": [
+        "Current US federal income tax expense only, no state, foreign, deferred or uncertain components"
+      ]
+    },
+    "5900": {
+      "rule": "prepaid",
+      "evidence": "Policy 2026 • paid December 15 2025. Coverage January 1 to December 31 2026.",
+      "confirmed": [
+        "Paid in December 2025 for January through December 2026 business property coverage",
+        "No cash value, renewal right, refund, capitalization election or other indirect costs",
+        "Established 12-month tax method, liability fixed, book expense begins in 2026"
+      ],
+      "related": "1300",
+      "reversal": "Book amortization during 2026 coverage."
+    }
+  }
+}
